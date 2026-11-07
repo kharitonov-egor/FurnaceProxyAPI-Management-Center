@@ -36,6 +36,29 @@ beforeAll(async () => {
 });
 
 describe('CodexQuotaBody', () => {
+  test.each([
+    [0, 100],
+    [25, 75],
+    [100, 0],
+  ])('shows %i used as %i remaining in the text and meter', (usedPercent, remaining) => {
+    const state: CodexQuotaState = {
+      status: 'success',
+      windows: [{ id: 'weekly', label: 'Weekly limit', usedPercent, resetLabel: '' }],
+    };
+    const markup = renderToStaticMarkup(createElement(CodexQuotaBody, { quota: state, classes }));
+    expect(markup).toContain(`>${remaining}%<`);
+    expect(markup).toContain(`width:${remaining}%`);
+  });
+
+  test('keeps an unavailable percentage distinct from unused quota', () => {
+    const state: CodexQuotaState = {
+      status: 'success',
+      windows: [{ id: 'weekly', label: 'Weekly limit', usedPercent: null, resetLabel: '' }],
+    };
+    const markup = renderToStaticMarkup(createElement(CodexQuotaBody, { quota: state, classes }));
+    expect(markup).toContain('>--<');
+    expect(markup).not.toContain('>100%<');
+  });
   const quota: CodexQuotaState = {
     status: 'success',
     planType: 'pro',

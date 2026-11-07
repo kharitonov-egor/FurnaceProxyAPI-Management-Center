@@ -5,6 +5,7 @@ import '../src/i18n/index';
 import { QuotaTimeline } from '../src/features/quota/components/QuotaTimeline';
 import type { QuotaFileEntry } from '../src/features/quota/logic';
 import { buildKimiQuotaRows } from '../src/utils/quota';
+import { maskQuotaEmails } from '../src/features/quota/summary';
 
 const entries: QuotaFileEntry[] = [
   {
@@ -21,6 +22,40 @@ const baseProps = {
 };
 
 describe('QuotaTimeline rendering', () => {
+  test('applies the email visibility setting to Devin identity labels and tooltips', () => {
+    const markup = renderToStaticMarkup(
+      createElement(QuotaTimeline, {
+        ...baseProps,
+        entries: [
+          {
+            type: 'devin',
+            file: {
+              name: 'shared.json',
+              provider: 'devin',
+              authIndex: '42',
+              email: 'alice@company.example',
+            },
+          },
+        ],
+        displayNameFor: maskQuotaEmails,
+        quotaFor: () => ({
+          status: 'success',
+          windows: [
+            {
+              id: 'weekly',
+              label: 'Weekly remaining',
+              remainingPercent: 100,
+              resetAtMs: new Date(2026, 7, 1, 12).getTime(),
+              periodHours: 168,
+            },
+          ],
+        }),
+      })
+    );
+    expect(markup).toContain('shared.json · a•••@c•••.example');
+    expect(markup).not.toContain('alice@company.example');
+  });
+
   test('shows the selected period date instead of always labelling it Today', () => {
     const markup = renderToStaticMarkup(
       createElement(QuotaTimeline, {

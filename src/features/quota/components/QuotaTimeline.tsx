@@ -94,10 +94,9 @@ export function QuotaTimeline({
     () =>
       entries.map((entry) => ({
         name: getQuotaCacheKey(entry.file),
-        displayName:
-          entry.type === 'devin'
-            ? getQuotaDisplayName(entry.file)
-            : displayNameFor(entry.file.name),
+        displayName: displayNameFor(
+          entry.type === 'devin' ? getQuotaDisplayName(entry.file) : entry.file.name
+        ),
         provider: entry.type,
         quota: quotaFor(entry),
       })),
@@ -410,10 +409,12 @@ function Lane({ lane, span, now, mode, cells, nowPercent, resolvedTheme }: LaneP
                 title={`${lane.displayName}\n${formatDay(window.startMs)} ${formatTime(
                   window.startMs
                 )} → ${formatDay(window.endMs)} ${formatTime(window.endMs)}${
-                  window.remaining !== null ? `\n${window.remaining}% remaining` : ''
+                  window.remaining !== null
+                    ? `\n${t('quota_management.remaining_percent', { percent: window.remaining })}`
+                    : ''
                 }`}
               >
-                {/* Only the API-reported current window has meaningful usage;
+                {/* Only the API-reported current window has meaningful remaining capacity;
                     projected windows intentionally have no fill. */}
                 {window.usedFillPercent !== null && window.usedFillPercent > 0 && (
                   <span

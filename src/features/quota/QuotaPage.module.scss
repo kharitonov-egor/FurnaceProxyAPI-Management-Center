@@ -192,6 +192,51 @@
   gap: 16px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   align-items: stretch;
+
+  > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+
+    > article {
+      flex: 1;
+    }
+  }
+}
+
+.viewSelect {
+  flex: 0 0 130px;
+}
+
+.ledger {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.groupHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 22px 0 8px;
+  font-size: 13px;
+  font-weight: 650;
+
+  span {
+    color: var(--text-tertiary);
+    font-size: 11px;
+    font-weight: 500;
+  }
+}
+
+@include mobile {
+  .tabsRow {
+    flex-wrap: wrap;
+
+    > :first-child {
+      flex-basis: 100%;
+    }
+  }
 }
 
 /* ---------- 分页 ---------- */

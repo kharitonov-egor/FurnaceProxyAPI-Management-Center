@@ -1,0 +1,49 @@
+.windows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 18px 22px;
+}
+
+.window {
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 12px;
+
+  > span {
+    min-width: 0;
+    color: var(--text-secondary);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  strong {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.reset {
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-quaternary);
+
+  > span:first-child {
+    color: var(--text-tertiary);
+  }
+}
+
+.empty {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}

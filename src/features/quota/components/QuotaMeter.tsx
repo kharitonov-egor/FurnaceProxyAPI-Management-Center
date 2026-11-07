@@ -8,6 +8,7 @@
 
 import type { CSSProperties } from 'react';
 import type { QuotaClassMap } from '../types';
+import { normalizeRemainingPercent } from '../remaining';
 
 export const QUOTA_PROGRESS_HIGH_THRESHOLD = 70;
 export const QUOTA_PROGRESS_MEDIUM_THRESHOLD = 30;
@@ -19,8 +20,7 @@ export interface QuotaMeterProps {
 }
 
 export function QuotaMeter({ percent, classes, index }: QuotaMeterProps) {
-  const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-  const normalized = percent === null ? null : clamp(percent, 0, 100);
+  const normalized = normalizeRemainingPercent(percent);
   const fillClass =
     normalized === null
       ? classes.quotaBarFillMedium

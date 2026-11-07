@@ -3,7 +3,7 @@
  * Claude observations remain visible while refreshing or after a failed read.
  */
 
-import { useState, type CSSProperties } from 'react';
+import { useId, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconRefreshCw } from '@/components/ui/icons';
 import type { ClaudeQuotaState, ResolvedTheme } from '@/types';
@@ -18,9 +18,12 @@ import {
 import { bindQuotaClasses } from '../types';
 import { QUOTA_ADAPTERS, type QuotaCardState } from '../providers';
 import { isQuotaRefreshDisabled, type QuotaFileEntry } from '../logic';
+import { maskQuotaEmails } from '../summary';
+import { getQuotaPlanLabel } from '../planLabel';
 import { useClaudeResetGrants } from '../providers/claude/ClaudeResetGrants';
 import { ClaudeResetGrantDetails } from '../providers/claude/ClaudeResetGrantDetails';
 import { hasClaudeUsageData } from '../providers/claude/data';
+import { QuotaLedgerBody } from './QuotaLedgerBody';
 import bodyStyles from './QuotaBody.module.scss';
 import styles from './QuotaCard.module.scss';
 
@@ -37,6 +40,8 @@ export type QuotaCardProps = {
   entranceDelayMs?: number | null;
   onRefresh: () => void;
   onReset: () => void;
+  layout?: 'ledger' | 'cards';
+  showEmails?: boolean;
 };
 
 export function QuotaCard(props: QuotaCardProps) {
@@ -49,13 +54,18 @@ export function QuotaCard(props: QuotaCardProps) {
     entranceDelayMs,
     onRefresh,
     onReset,
+    layout = 'cards',
+    showEmails = true,
   } = props;
   const { t } = useTranslation();
   const adapter = QUOTA_ADAPTERS[entry.type];
   const file = entry.file;
   const retainedClaudeUsage =
     entry.type === 'claude' && hasClaudeUsageData(quota as ClaudeQuotaState | undefined);
-  const displayName = getQuotaDisplayName(file);
+  const name = getQuotaDisplayName(file);
+  const displayName = showEmails ? name : maskQuotaEmails(name);
+  // Plugin quotas can carry summary metrics that ledger rows have no place for.
+  const ledgerRow = layout === 'ledger' && entry.type !== 'plugin';
 
   // Capture the entrance delay only at mount, without a render-time ref read.
   const [mountEntranceDelayMs] = useState<number | null>(entranceDelayMs ?? null);
@@ -65,6 +75,9 @@ export function QuotaCard(props: QuotaCardProps) {
       : ({ '--card-delay': `${mountEntranceDelayMs}ms` } as CSSProperties);
 
   const status = quota?.status ?? 'idle';
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const detailsId = useId();
+  const planLabel = getQuotaPlanLabel(entry.type, quota, t);
   const loading = status === 'loading';
   const claudeReset = useClaudeResetGrants(
     file,
@@ -110,9 +123,18 @@ export function QuotaCard(props: QuotaCardProps) {
     quota !== undefined &&
     Boolean(adapter.canResetQuota?.(quota));
 
+  const fullBody = quota && (
+    <adapter.Body
+      quota={quota}
+      classes={quotaClasses}
+      planItems={claudePlanItems}
+      afterPlan={claudeAfterPlan}
+    />
+  );
+
   return (
     <article
-      className={`${styles.card} ${mountEntranceDelayMs === null ? '' : styles.cardEnter}`}
+      className={`${styles.card} ${layout === 'ledger' ? styles.ledgerCard : ''} ${mountEntranceDelayMs === null ? '' : styles.cardEnter}`}
       style={entranceStyle}
     >
       <header className={styles.head}>
@@ -131,9 +153,27 @@ export function QuotaCard(props: QuotaCardProps) {
             <span className={styles.iconFallback}>{typeLabel.slice(0, 1).toUpperCase()}</span>
           )}
         </span>
-        <span className={styles.fileName} title={displayName}>
-          {displayName}
-        </span>
+        <div className={styles.identity}>
+          <span className={styles.fileName} title={displayName}>
+            {displayName}
+          </span>
+          {ledgerRow && (
+            <div className={styles.identityMeta}>
+              <span className={styles.providerName}>{planLabel || typeLabel}</span>
+              {status === 'success' && (
+                <button
+                  type="button"
+                  className={styles.detailsTrigger}
+                  aria-expanded={detailsOpen}
+                  aria-controls={detailsId}
+                  onClick={() => setDetailsOpen((open) => !open)}
+                >
+                  {t('quota_management.details')}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
       </header>
 
       <div className={styles.body}>
@@ -162,12 +202,11 @@ export function QuotaCard(props: QuotaCardProps) {
             {t(`${adapter.i18nPrefix}.load_failed`, { message: errorMessage })}
           </div>
         ) : quota && !retainedClaudeUsage ? (
-          <adapter.Body
-            quota={quota}
-            classes={quotaClasses}
-            planItems={claudePlanItems}
-            afterPlan={claudeAfterPlan}
-          />
+          ledgerRow ? (
+            <QuotaLedgerBody type={entry.type} quota={quota} />
+          ) : (
+            fullBody
+          )
         ) : !retainedClaudeUsage ? (
           <div className={styles.idleHint}>{t(`${adapter.i18nPrefix}.idle`)}</div>
         ) : null}
@@ -176,14 +215,9 @@ export function QuotaCard(props: QuotaCardProps) {
             {t(`${adapter.i18nPrefix}.loading`)}
           </div>
         )}
-        {retainedClaudeUsage && quota && (
-          <adapter.Body
-            quota={quota}
-            classes={quotaClasses}
-            planItems={claudePlanItems}
-            afterPlan={claudeAfterPlan}
-          />
-        )}
+        {retainedClaudeUsage &&
+          quota &&
+          (ledgerRow ? <QuotaLedgerBody type={entry.type} quota={quota} /> : fullBody)}
       </div>
 
       {status !== 'idle' && (
@@ -223,6 +257,11 @@ export function QuotaCard(props: QuotaCardProps) {
             {t('auth_files.quota_refresh_single')}
           </button>
         </footer>
+      )}
+      {ledgerRow && status === 'success' && (
+        <div id={detailsId} className={styles.detailsPanel} hidden={!detailsOpen}>
+          {detailsOpen && fullBody}
+        </div>
       )}
     </article>
   );

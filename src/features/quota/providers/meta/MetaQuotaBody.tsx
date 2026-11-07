@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { MetaQuotaState } from '@/types';
 import { useNow } from '@/hooks/useNow';
 import { buildResetDisplay } from '@/utils/quota';
+import { remainingFromUsedPercent } from '../../remaining';
 import { QuotaMeter } from '../../components/QuotaMeter';
 import { QuotaResetLabel } from '../../components/QuotaResetLabel';
 import { collectQuotaRowInstants, pickUrgentRowId } from '../../resetSchedule';
@@ -32,7 +33,7 @@ export function MetaQuotaBody({ quota, classes }: QuotaBodyProps<MetaQuotaState>
         <div className={classes.quotaMessage}>{t('meta_quota.empty_data')}</div>
       )}
       {data.windows.map((window, index) => {
-        const remaining = window.usedPercent === null ? null : 100 - window.usedPercent;
+        const remaining = remainingFromUsedPercent(window.usedPercent);
         const resetDisplay = buildResetDisplay(
           null,
           window.resetAt === undefined ? null : window.resetAt * 1000,
