@@ -57,11 +57,11 @@
     "unsaved_changes_message": "Kaydedilmemiş Değişiklikler Var. Şimdi Ayrılırsan Bunlar Silinir. Ayrılmak İstiyor Musun?"
   },
   "title": {
-    "login": "CLIProxyAPI Yönetim Merkezi",
-    "abbr": "CPAMC"
+    "login": "Furnace Proxy",
+    "abbr": "Furnace Proxy"
   },
   "splash": {
-    "title": "CLIProxyAPI",
+    "title": "Furnace Proxy",
     "subtitle": "Yönetim Merkezi"
   },
   "login": {
@@ -106,6 +106,7 @@
     "auth_files": "Kimlik Dosyaları",
     "oauth": "OAuth Girişi",
     "routing": "Yönlendirme",
+    "routing_limits": "Yönlendirme Limitleri",
     "quota_management": "Kota Yönetimi",
     "plugins": "Eklentiler",
     "plugin_store": "Eklenti Mağazası",
@@ -127,6 +128,7 @@
     "auth_files": "Kimlik Dosyaları ve Kimlik Bilgileri",
     "oauth": "OAuth Yetkilendirmesi",
     "routing": "Öncelik katmanları ve yük devretme",
+    "routing_limits": "Sıfırlamaya duyarlı sıra",
     "quota_management": "API Anahtarları ve Sınırlar",
     "plugins": "Eklenti Anahtarları ve Yapılandırma",
     "plugin_store": "Eklentileri Keşfet ve Kur",
@@ -1445,6 +1447,7 @@
           "strategy_round_robin": "Round Robin",
           "strategy_weighted_round_robin": "Ağırlıklı Round Robin",
           "strategy_fill_first": "Fill First",
+          "strategy_reset_aware": "Sıfırlamaya duyarlı",
           "session_affinity_ttl": "Oturum Yakınlığı TTL",
           "force_model_prefix": "Model Önekini Zorla",
           "force_model_prefix_desc": "Öneksiz Model İstekleri Yalnızca Öneki Olmayan Kimlik Bilgilerini Kullanır",
@@ -1695,6 +1698,8 @@
     "strategy_round_robin_desc": "Katmandaki her kimlik sırayla istek alır.",
     "strategy_weighted_round_robin_desc": "İstekler katman içinde ağırlığa göre bölünür.",
     "strategy_fill_first_desc": "Bir kimlik kullanılamaz olana kadar her şeyi alır, sonra sıradakine geçilir.",
+    "strategy_reset_aware": "Sıfırlamaya duyarlı",
+    "strategy_reset_aware_desc": "Kota sıfırlamada boşa gitmesin diye haftalık limiti en erken sıfırlanacak hesabı önce tüketir.",
     "affinity_label": "Oturum bağlılığı",
     "affinity_desc": "Bir oturumun istekleri aynı kimliğe gider; kullanılamazsa otomatik olarak devredilir.",
     "retry_label": "Yük devretme",
@@ -1895,7 +1900,7 @@
   },
   "system_info": {
     "title": "Yönetim Merkezi Bilgisi",
-    "about_title": "CLIProxyAPI Yönetim Merkezi",
+    "about_title": "Furnace Proxy",
     "models_title": "Kullanılabilir Modeller",
     "models_desc": "/models Yanıtını Gösterir ve Kimlik Doğrulama için Kayıtlı API Anahtarlarını Otomatik Kullanır.",
     "models_loading": "Kullanılabilir Modeller Yükleniyor...",
@@ -1965,7 +1970,7 @@
     "toggle_collapse": "Kenar Çubuğunu Daralt",
     "expand": "Genişlet",
     "collapse": "Daralt",
-    "subtitle": "CLIProxyAPI Konsolu",
+    "subtitle": "Yönetim Konsolu",
     "auth_files_count": "Kimlik Doğrulama Dosyaları: {{count}}"
   },
   "footer": {
@@ -2428,5 +2433,45 @@
     "error": "Bağlama Başarısız Oldu. Lütfen Yeniden Başla.",
     "unsupported": "Bu Arka Uç SIWC Bağlamayı Desteklemiyor.",
     "expired": "Bağlama Oturumunun Süresi Doldu. Lütfen Yeniden Başla."
+  },
+  "routing_limits": {
+    "title": "Yönlendirme limitleri",
+    "subtitle": "Hesap başına 5 saatlik ve haftalık kullanım ile sıfırlamaya duyarlı yönlendirmenin hesapları tüketme sırası.",
+    "refresh": "Yenile",
+    "loading": "Limitler yükleniyor…",
+    "load_failed": "Yönlendirme limitleri yüklenemedi.",
+    "strategy_on": "Sıfırlamaya duyarlı yönlendirme açık",
+    "strategy_off": "Sıfırlamaya duyarlı yönlendirme kapalı (strateji: {{strategy}})",
+    "thresholds": "Eşikler: 5 saatlik {{fiveHour}}%, haftalık {{weekly}}%",
+    "polling": "Boştaki hesaplar {{minutes}} dakikada bir yenilenir",
+    "polling_off": "Kullanım sorgulama kapalı",
+    "empty_title": "Codex veya Claude hesabı yok",
+    "empty_desc": "Limitlerini burada görmek için bir Codex veya Claude OAuth kimliği ekleyin.",
+    "provider_codex": "Codex (ChatGPT)",
+    "provider_claude": "Claude",
+    "col_rank": "Sıra",
+    "col_account": "Hesap",
+    "col_five_hour": "5 saatlik pencere",
+    "col_weekly": "Haftalık pencere",
+    "col_buckets": "Model kotaları",
+    "col_projected": "Sıfırlamada kullanılmayan",
+    "next_up": "Sıradaki",
+    "eligible": "Uygun",
+    "no_data": "Henüz limit verisi yok",
+    "limited": "Sınırlı: {{reasons}}",
+    "reason_five_hour": "5 saatlik pencere",
+    "reason_weekly": "haftalık pencere",
+    "reason_bucket": "{{name}} kotası",
+    "status_cooldown": "Soğuma süresinde",
+    "status_disabled": "Devre dışı",
+    "status_unavailable": "Kullanılamıyor",
+    "refresh_error": "Son kullanım yenilemesi başarısız oldu: {{error}}",
+    "resets_in": "{{duration}} sonra sıfırlanır",
+    "reset_ago": "{{duration}} önce sıfırlandı",
+    "reset_unknown": "sıfırlama zamanı bilinmiyor",
+    "estimated": "(tahmini)",
+    "bucket_routing": "{{models}} yönlendirmesinde sayılır",
+    "bucket_not_routing": "Yalnızca bilgi amaçlı; yönlendirmeyi etkilemez",
+    "footnote": "Sıfırlamada kullanılmayan değeri, mevcut haftalık tüketim hızını sıfırlama zamanına yansıtır. Gri kotalar yönlendirmeyi etkilemez."
   }
 }

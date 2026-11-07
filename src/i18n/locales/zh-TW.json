@@ -57,11 +57,11 @@
     "unsaved_changes_message": "你有未儲存的變更，離開後將遺失這些變更。確定要離開嗎？"
   },
   "title": {
-    "login": "CLI Proxy API Management Center",
-    "abbr": "CPAMC"
+    "login": "Furnace Proxy",
+    "abbr": "Furnace Proxy"
   },
   "splash": {
-    "title": "CLI Proxy API",
+    "title": "Furnace Proxy",
     "subtitle": "管理中心"
   },
   "login": {
@@ -1474,6 +1474,7 @@
           "strategy_round_robin": "輪詢（Round Robin）",
           "strategy_weighted_round_robin": "加權輪詢（Weighted Round Robin）",
           "strategy_fill_first": "填充優先（Fill First）",
+          "strategy_reset_aware": "依重置時間",
           "session_affinity_ttl": "工作階段親和性 TTL",
           "force_model_prefix": "強制模型前綴",
           "force_model_prefix_desc": "未帶前綴的模型請求只使用無前綴憑證",
@@ -1724,6 +1725,8 @@
     "strategy_round_robin_desc": "同層每個憑證輪流接收請求。",
     "strategy_weighted_round_robin_desc": "同層依權重比例分配請求。",
     "strategy_fill_first_desc": "同層先用滿一個憑證，不可用時再換下一個。",
+    "strategy_reset_aware": "依重置時間",
+    "strategy_reset_aware_desc": "優先消耗每週額度最快重置的帳號，避免額度在重置時浪費。",
     "affinity_label": "啟用會話親和性",
     "affinity_desc": "同一會話的請求固定送往同一憑證，憑證不可用時自動轉移。",
     "retry_label": "故障轉移",
@@ -1924,7 +1927,7 @@
   },
   "system_info": {
     "title": "管理中心資訊",
-    "about_title": "CLI Proxy API Management Center",
+    "about_title": "Furnace Proxy",
     "models_title": "可用模型清單",
     "models_desc": "展示 /models 回傳的模型，並自動使用伺服器儲存的 API Key 進行驗證。",
     "models_loading": "正在載入可用模型...",
@@ -1994,7 +1997,7 @@
     "toggle_collapse": "收起側邊欄",
     "expand": "展開",
     "collapse": "收起",
-    "subtitle": "CLI Proxy API 管理控制台",
+    "subtitle": "管理主控台",
     "auth_files_count": "驗證檔案：{{count}} 個"
   },
   "footer": {

@@ -12,6 +12,9 @@ describe('visual config weighted routing strategy', () => {
     expect(parseRoutingStrategy('fill-first')).toBe('fill-first');
     expect(parseRoutingStrategy('fillfirst')).toBe('fill-first');
     expect(parseRoutingStrategy('ff')).toBe('fill-first');
+    expect(parseRoutingStrategy('reset-aware')).toBe('reset-aware');
+    expect(parseRoutingStrategy('resetaware')).toBe('reset-aware');
+    expect(parseRoutingStrategy('ra')).toBe('reset-aware');
     expect(parseRoutingStrategy(undefined)).toBe('round-robin');
   });
 

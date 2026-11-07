@@ -57,11 +57,11 @@
     "unsaved_changes_message": "Bạn có thay đổi chưa lưu. Rời đi bây giờ sẽ mất các thay đổi đó. Bạn có muốn rời đi không?"
   },
   "title": {
-    "login": "Trung tâm Quản lý CLI Proxy API",
-    "abbr": "CPAMC"
+    "login": "Furnace Proxy",
+    "abbr": "Furnace Proxy"
   },
   "splash": {
-    "title": "CLI Proxy API",
+    "title": "Furnace Proxy",
     "subtitle": "Trung tâm Quản lý"
   },
   "login": {
@@ -106,6 +106,7 @@
     "auth_files": "File xác thực",
     "oauth": "Đăng nhập OAuth",
     "routing": "Định tuyến",
+    "routing_limits": "Giới hạn định tuyến",
     "quota_management": "Quản lý Quota",
     "plugins": "Plugin",
     "plugin_store": "Cửa hàng Plugin",
@@ -127,6 +128,7 @@
     "auth_files": "File xác thực & credential",
     "oauth": "Ủy quyền OAuth",
     "routing": "Tầng ưu tiên và chuyển đổi dự phòng",
+    "routing_limits": "Thứ tự theo thời điểm đặt lại",
     "quota_management": "API key & giới hạn",
     "plugins": "Bật/tắt & cấu hình plugin",
     "plugin_store": "Khám phá & cài đặt plugin",
@@ -1235,6 +1237,7 @@
           "strategy_round_robin": "Round Robin",
           "strategy_weighted_round_robin": "Weighted Round Robin",
           "strategy_fill_first": "Fill First",
+          "strategy_reset_aware": "Theo thời điểm đặt lại",
           "session_affinity_ttl": "TTL Session Affinity",
           "force_model_prefix": "Bắt buộc tiền tố model",
           "force_model_prefix_desc": "Yêu cầu model không có tiền tố chỉ dùng credential không có tiền tố",
@@ -1651,6 +1654,8 @@
     "strategy_round_robin_desc": "Mỗi thông tin xác thực trong tầng lần lượt nhận yêu cầu.",
     "strategy_weighted_round_robin_desc": "Yêu cầu được chia trong tầng theo trọng số.",
     "strategy_fill_first_desc": "Một thông tin xác thực nhận hết cho đến khi không khả dụng, rồi đến cái tiếp theo.",
+    "strategy_reset_aware": "Theo thời điểm đặt lại",
+    "strategy_reset_aware_desc": "Dùng trước tài khoản có hạn mức tuần đặt lại sớm nhất để không mất hạn mức khi đặt lại.",
     "affinity_label": "Gắn phiên",
     "affinity_desc": "Yêu cầu của cùng một phiên đi tới cùng một thông tin xác thực, tự chuyển khi nó không khả dụng.",
     "retry_label": "Chuyển đổi dự phòng",
@@ -1851,7 +1856,7 @@
   },
   "system_info": {
     "title": "Thông tin Trung tâm Quản lý",
-    "about_title": "Trung tâm Quản lý CLI Proxy API",
+    "about_title": "Furnace Proxy",
     "models_title": "Model khả dụng",
     "models_desc": "Hiển thị phản hồi /models và tự động dùng API key đã lưu để xác thực.",
     "models_loading": "Đang tải model khả dụng...",
@@ -1921,7 +1926,7 @@
     "toggle_collapse": "Thu gọn thanh bên",
     "expand": "Mở rộng",
     "collapse": "Thu gọn",
-    "subtitle": "Bảng điều khiển CLI Proxy API",
+    "subtitle": "Bảng điều khiển quản lý",
     "auth_files_count": "File xác thực: {{count}}"
   },
   "footer": {
@@ -2434,5 +2439,45 @@
     "error": "Liên kết thất bại. Hãy bắt đầu lại.",
     "unsupported": "Máy chủ này không hỗ trợ liên kết SIWC.",
     "expired": "Phiên liên kết đã hết hạn. Hãy bắt đầu lại."
+  },
+  "routing_limits": {
+    "title": "Giới hạn định tuyến",
+    "subtitle": "Mức dùng 5 giờ và hàng tuần của từng tài khoản, cùng thứ tự mà định tuyến theo thời điểm đặt lại sử dụng chúng.",
+    "refresh": "Làm mới",
+    "loading": "Đang tải giới hạn…",
+    "load_failed": "Không thể tải giới hạn định tuyến.",
+    "strategy_on": "Định tuyến theo thời điểm đặt lại đang bật",
+    "strategy_off": "Định tuyến theo thời điểm đặt lại đang tắt (chiến lược: {{strategy}})",
+    "thresholds": "Ngưỡng: 5 giờ {{fiveHour}}%, hàng tuần {{weekly}}%",
+    "polling": "Tài khoản nhàn rỗi làm mới mỗi {{minutes}} phút",
+    "polling_off": "Đã tắt thăm dò mức dùng",
+    "empty_title": "Không có tài khoản Codex hoặc Claude",
+    "empty_desc": "Thêm thông tin xác thực OAuth của Codex hoặc Claude để xem giới hạn tại đây.",
+    "provider_codex": "Codex (ChatGPT)",
+    "provider_claude": "Claude",
+    "col_rank": "Thứ hạng",
+    "col_account": "Tài khoản",
+    "col_five_hour": "Khung 5 giờ",
+    "col_weekly": "Khung tuần",
+    "col_buckets": "Hạn mức theo mô hình",
+    "col_projected": "Chưa dùng khi đặt lại",
+    "next_up": "Kế tiếp",
+    "eligible": "Đủ điều kiện",
+    "no_data": "Chưa có dữ liệu giới hạn",
+    "limited": "Bị giới hạn: {{reasons}}",
+    "reason_five_hour": "khung 5 giờ",
+    "reason_weekly": "khung tuần",
+    "reason_bucket": "hạn mức {{name}}",
+    "status_cooldown": "Đang chờ hồi",
+    "status_disabled": "Đã tắt",
+    "status_unavailable": "Không khả dụng",
+    "refresh_error": "Lần làm mới mức dùng gần nhất thất bại: {{error}}",
+    "resets_in": "đặt lại sau {{duration}}",
+    "reset_ago": "đã đặt lại {{duration}} trước",
+    "reset_unknown": "không rõ thời điểm đặt lại",
+    "estimated": "(ước tính)",
+    "bucket_routing": "Tính vào định tuyến cho {{models}}",
+    "bucket_not_routing": "Chỉ để tham khảo, không ảnh hưởng định tuyến",
+    "footnote": "\"Chưa dùng khi đặt lại\" ngoại suy tốc độ dùng hàng tuần hiện tại đến thời điểm đặt lại. Hạn mức màu xám không ảnh hưởng định tuyến."
   }
 }

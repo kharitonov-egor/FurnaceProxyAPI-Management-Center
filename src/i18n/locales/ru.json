@@ -57,11 +57,11 @@
     "unsaved_changes_message": "У вас есть несохранённые изменения. Если вы уйдёте, они будут потеряны. Выйти?"
   },
   "title": {
-    "login": "Центр управления CLI Proxy API",
-    "abbr": "CPAMC"
+    "login": "Furnace Proxy",
+    "abbr": "Furnace Proxy"
   },
   "splash": {
-    "title": "CLI Proxy API",
+    "title": "Furnace Proxy",
     "subtitle": "Центр управления"
   },
   "login": {
@@ -1450,6 +1450,7 @@
           "strategy_round_robin": "По кругу",
           "strategy_weighted_round_robin": "Взвешенный круговой алгоритм",
           "strategy_fill_first": "Сначала заполнить",
+          "strategy_reset_aware": "С учётом сброса",
           "session_affinity_ttl": "TTL привязки сессии",
           "force_model_prefix": "Принудительный префикс модели",
           "force_model_prefix_desc": "Запросы к моделям без префикса используют только учётные данные без префикса",
@@ -1700,6 +1701,8 @@
     "strategy_round_robin_desc": "Учётные данные уровня принимают запросы по очереди.",
     "strategy_weighted_round_robin_desc": "Запросы распределяются по уровню пропорционально весам.",
     "strategy_fill_first_desc": "Одни учётные данные принимают всё, пока не станут недоступны, затем следующие.",
+    "strategy_reset_aware": "С учётом сброса",
+    "strategy_reset_aware_desc": "Сначала расходует аккаунт, чей недельный лимит сбросится раньше всех, чтобы квота не сгорала при сбросе.",
     "affinity_label": "Привязка сессий",
     "affinity_desc": "Запросы одной сессии идут на одни учётные данные, с переключением при их недоступности.",
     "retry_label": "Переключение при сбоях",
@@ -1891,7 +1894,7 @@
   },
   "system_info": {
     "title": "Информация о центре управления",
-    "about_title": "CLI Proxy API Management Center",
+    "about_title": "Furnace Proxy",
     "models_title": "Доступные модели",
     "models_desc": "Показывает ответ /models и автоматически использует сохранённые API-ключи для авторизации.",
     "models_loading": "Загрузка доступных моделей...",
@@ -1961,7 +1964,7 @@
     "toggle_collapse": "Свернуть боковую панель",
     "expand": "Развернуть",
     "collapse": "Свернуть",
-    "subtitle": "Консоль управления CLI Proxy API",
+    "subtitle": "Консоль управления",
     "auth_files_count": "Файлов аутентификации: {{count}}"
   },
   "footer": {

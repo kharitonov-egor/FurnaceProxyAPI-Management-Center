@@ -57,11 +57,11 @@
     "unsaved_changes_message": "You have unsaved changes. Leaving now will discard them. Do you want to leave?"
   },
   "title": {
-    "login": "CLI Proxy API Management Center",
-    "abbr": "CPAMC"
+    "login": "Furnace Proxy",
+    "abbr": "Furnace Proxy"
   },
   "splash": {
-    "title": "CLI Proxy API",
+    "title": "Furnace Proxy",
     "subtitle": "Management Center"
   },
   "login": {
@@ -1447,6 +1447,7 @@
           "strategy_round_robin": "Round Robin",
           "strategy_weighted_round_robin": "Weighted Round Robin",
           "strategy_fill_first": "Fill First",
+          "strategy_reset_aware": "Reset-aware",
           "session_affinity_ttl": "Session Affinity TTL",
           "force_model_prefix": "Force Model Prefix",
           "force_model_prefix_desc": "Unprefixed model requests only use credentials without prefix",
@@ -1697,6 +1698,8 @@
     "strategy_round_robin_desc": "Each credential in the tier takes requests in turn.",
     "strategy_weighted_round_robin_desc": "Requests are split across the tier by weight.",
     "strategy_fill_first_desc": "One credential takes everything until it is unavailable, then the next.",
+    "strategy_reset_aware": "Reset-aware",
+    "strategy_reset_aware_desc": "Drains the account whose weekly limit resets soonest, so quota is not lost at the reset.",
     "affinity_label": "Session affinity",
     "affinity_desc": "Requests of one session stick to one credential, failing over when it becomes unavailable.",
     "retry_label": "Failover",
@@ -1897,7 +1900,7 @@
   },
   "system_info": {
     "title": "Management Center Info",
-    "about_title": "CLI Proxy API Management Center",
+    "about_title": "Furnace Proxy",
     "models_title": "Available Models",
     "models_desc": "Shows the /models response and uses saved API keys for auth automatically.",
     "models_loading": "Loading available models...",
@@ -1967,7 +1970,7 @@
     "toggle_collapse": "Collapse sidebar",
     "expand": "Expand",
     "collapse": "Collapse",
-    "subtitle": "CLI Proxy API Console",
+    "subtitle": "Management Console",
     "auth_files_count": "Authentication files: {{count}}"
   },
   "footer": {
