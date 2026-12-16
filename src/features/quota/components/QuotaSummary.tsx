@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ProviderArtwork } from '@/components/common/ProviderArtwork';
 import type { ResolvedTheme } from '@/types';
 import {
   getAuthFileIcon,
@@ -56,7 +57,12 @@ export function QuotaSummary({ entries, quotaFor, resolvedTheme }: QuotaSummaryP
                       : undefined
                   }
                 >
-                  <img src={getAuthFileIcon(summary.type, resolvedTheme) ?? undefined} alt="" />
+                  <ProviderArtwork
+                    provider={summary.type}
+                    src={getAuthFileIcon(summary.type, resolvedTheme)}
+                  >
+                    {provider.slice(0, 1).toUpperCase()}
+                  </ProviderArtwork>
                 </span>
                 {provider}
               </span>

@@ -61,6 +61,8 @@ export function getQuotaPlanLabel(
       return (quota as MetaQuotaState).data?.planName ?? null;
     case 'xai':
       return (quota as XaiQuotaState).billing?.planLabel ?? null;
+    case 'copilot':
+    case 'google-ultra':
     case 'kimi':
       return null;
   }

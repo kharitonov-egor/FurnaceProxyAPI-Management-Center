@@ -119,6 +119,14 @@
   }
 }
 
+.viewControls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
 .sort {
   flex: 0 0 auto;
   min-width: 148px;
@@ -192,16 +200,6 @@
   gap: 16px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   align-items: stretch;
-
-  > div {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-
-    > article {
-      flex: 1;
-    }
-  }
 }
 
 .viewSelect {

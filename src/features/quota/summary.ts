@@ -2,7 +2,9 @@ import type {
   AntigravityQuotaState,
   ClaudeQuotaState,
   CodexQuotaState,
+  CopilotQuotaState,
   DevinQuotaState,
+  GoogleUltraQuotaState,
   KimiQuotaState,
   MetaQuotaState,
   XaiQuotaState,
@@ -54,6 +56,27 @@ export function getSummaryWindows(
           remaining: normalizeRemainingPercent(bucket.remainingFraction * 100),
         }))
       );
+    case 'google-ultra':
+      return (quota as GoogleUltraQuotaState).groups.flatMap((group) =>
+        group.buckets.map((bucket) => ({
+          ...bucket,
+          label: '',
+          labelKey: bucket.label,
+          remaining: normalizeRemainingPercent(bucket.remainingFraction * 100),
+        }))
+      );
+    case 'copilot': {
+      const data = (quota as CopilotQuotaState).data;
+      if (!data) return [];
+      return [
+        {
+          id: 'premium',
+          label: '',
+          labelKey: 'copilot_quota.premium',
+          remaining: normalizeRemainingPercent(data.percentRemaining),
+        },
+      ];
+    }
     case 'devin':
       return (quota as DevinQuotaState).windows.map((window) => ({
         ...window,

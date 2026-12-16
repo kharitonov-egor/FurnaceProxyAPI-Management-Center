@@ -40,6 +40,29 @@ describe('quota ledger integration with upstream state', () => {
     expect(summary?.remaining).toBe(25);
   });
 
+  test('Copilot and Google Ultra quotas reach the ledger', () => {
+    expect(
+      getSummaryWindows('copilot', {
+        status: 'success',
+        data: { remaining: 30, entitlement: 40, percentRemaining: 75 },
+      })
+    ).toMatchObject([{ labelKey: 'copilot_quota.premium', remaining: 75 }]);
+    expect(
+      getSummaryWindows('google-ultra', {
+        status: 'success',
+        groups: [
+          {
+            id: 'google-ultra',
+            label: 'Google AI Ultra',
+            buckets: [
+              { id: 'monthly', label: 'google_ultra_quota.monthly', remainingFraction: 0.4 },
+            ],
+          },
+        ],
+      })
+    ).toMatchObject([{ labelKey: 'google_ultra_quota.monthly', remaining: 40 }]);
+  });
+
   test('plugin cards keep their full body in the ledger', async () => {
     const source = await Bun.file('src/features/quota/components/QuotaCard.tsx').text();
     expect(source).toContain("const ledgerRow = layout === 'ledger' && entry.type !== 'plugin';");
